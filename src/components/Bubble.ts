@@ -30,12 +30,19 @@ export class Bubble {
   mass: number;
   gravity: number;
   wall?: Wall;
+  // Color properties for customizable bubble appearance
+  highlightColor: string;
+  mainColor: string;
+  shadowColor: string;
   constructor(
     ctx: CanvasRenderingContext2D,
     numberOfBubbles: number,
     radius: number,
     bubbleCenterX: number,
-    bubbleCenterY: number
+    bubbleCenterY: number,
+    highlightColor: string = "white",
+    mainColor: string = "blue",
+    shadowColor: string = "darkblue"
   ) {
     this.ctx = ctx;
     this.centerX = bubbleCenterX;
@@ -46,6 +53,10 @@ export class Bubble {
     this.dx = BUBBLE_DX;
     this.numberOfBubbles = numberOfBubbles;
     this.mass = this.radius;
+    // Set bubble colors with defaults (blue instead of red)
+    this.highlightColor = highlightColor;
+    this.mainColor = mainColor;
+    this.shadowColor = shadowColor;
   }
 
   getBallGradient(
@@ -56,18 +67,38 @@ export class Bubble {
     const gradient = this.ctx.createRadialGradient(
       this.centerX - this.radius / 3, // Inner circle x
       this.centerY - this.radius / 3, // Inner circle y
-      this.radius / 4, // Inner circle radius
+      this.radius / 6, // Inner circle radius
       this.centerX, // Outer circle x
       this.centerY, // Outer circle y
       this.radius // Outer circle radius
     );
 
-    // Define the gradient color stops
-    gradient.addColorStop(0, highlightColor);
-    gradient.addColorStop(0.5, mainColor);
-    gradient.addColorStop(1, shadowColor);
+    // Clean gradient with only specified colors
+    gradient.addColorStop(0, highlightColor); // #ffe58f
+    gradient.addColorStop(1, mainColor); // #faad14
 
     return gradient;
+  }
+
+  drawShadow(centerX: number, centerY: number) {
+    // Save the current context state
+    this.ctx.save();
+    
+    // Set shadow properties with specified color #feffe6
+    this.ctx.shadowColor = "#feffe6"; // All-round shadow color
+    this.ctx.shadowBlur = this.radius / 2; // Shadow blur for all-round effect
+    this.ctx.shadowOffsetX = 0; // No horizontal offset for all-round shadow
+    this.ctx.shadowOffsetY = 0; // No vertical offset for all-round shadow
+    
+    // Draw the main bubble circle to create shadow
+    this.ctx.beginPath();
+    this.ctx.arc(centerX, centerY, this.radius, 0, 2 * Math.PI, false);
+    this.ctx.fillStyle = "rgba(254, 255, 230, 0.5)"; // Semi-transparent #feffe6
+    this.ctx.fill();
+    this.ctx.closePath();
+    
+    // Restore the context state
+    this.ctx.restore();
   }
 
   get x() {
@@ -83,7 +114,11 @@ export class Bubble {
   }
 
   draw(centerX: number, centerY: number) {
-    const gradient = this.getBallGradient("white", "red", "darkred");
+    // First draw the all-round shadow
+    this.drawShadow(centerX, centerY);
+    
+    // Then draw the main bubble with clean gradient
+    const gradient = this.getBallGradient(this.highlightColor, this.mainColor, this.shadowColor);
 
     this.ctx.beginPath();
     this.ctx.arc(centerX, centerY, this.radius, 0, 2 * Math.PI, false);
@@ -141,7 +176,10 @@ export class Bubble {
       this.numberOfBubbles,
       this.radius,
       this.centerX,
-      this.centerY
+      this.centerY,
+      this.highlightColor,
+      this.mainColor,
+      this.shadowColor
     );
     bubble1.centerX = this.centerX - this.radius;
     bubble1.centerY = this.centerY;
@@ -154,7 +192,10 @@ export class Bubble {
       this.numberOfBubbles,
       this.radius,
       BUBBLE_CENTER_X,
-      BUBBLE_CENTER_Y
+      BUBBLE_CENTER_Y,
+      this.highlightColor,
+      this.mainColor,
+      this.shadowColor
     );
     bubble2.centerX = this.centerX + this.radius;
     bubble2.centerY = this.centerY;

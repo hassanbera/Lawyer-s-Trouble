@@ -52,6 +52,17 @@ export class LevelLoader {
     GameManager.walls = [];
     this.gameManager.isWallPresent = level.isWallPresent;
 
+    // Define different color schemes for each level using yellow gradient theme
+    const levelColors = {
+      1: { highlight: "#ffe58f", main: "#faad14", shadow: "#e89611" },        // Bright yellow bubbles for Level 1
+      2: { highlight: "#ffe58f", main: "#faad14", shadow: "#d4941a" },        // Golden yellow bubbles for Level 2
+      3: { highlight: "#ffe58f", main: "#faad14", shadow: "#c7851f" },        // Warm yellow bubbles for Level 3
+      4: { highlight: "#ffe58f", main: "#faad14", shadow: "#b8761e" },        // Deep yellow bubbles for Level 4
+      5: { highlight: "#ffe58f", main: "#faad14", shadow: "#a66d1d" }         // Rich yellow bubbles for Level 5
+    };
+
+    const colors = levelColors[level.level as keyof typeof levelColors] || levelColors[1];
+
     for (let i = 0; i < level.Bubbles.length; i++) {
       const bubbleConfig = level.Bubbles[i];
       const bubbleCenterX = bubbleConfig.centerX;
@@ -61,7 +72,10 @@ export class LevelLoader {
         i,
         bubbleConfig.radius,
         bubbleCenterX,
-        bubbleConfig.centerY
+        bubbleConfig.centerY,
+        colors.highlight,
+        colors.main,
+        colors.shadow
       );
       GameManager.bubbleArray.push(this.bubble);
     }

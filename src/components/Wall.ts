@@ -1,4 +1,4 @@
-import wallImage from "/wall.jpg";
+import wallImage from "/duvar.png";
 import { CANVAS_DIMENSIONS, GROUND_HEIGHT, WALL_WIDTH } from "../constants";
 
 /* The Wall class in TypeScript represents a wall object with properties for position, dimensions, and

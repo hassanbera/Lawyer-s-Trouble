@@ -5,7 +5,7 @@ import { GameManager } from "./GameManager";
 import { Lives } from "./Lives";
 import { CANVAS_DIMENSIONS, GROUND_HEIGHT } from "./constants";
 import { LEVEL_FIVE, LEVEL_ONE } from "./utils/levels";
-import groundImg from "/wall.jpg";
+import groundImg from "/duvar.png";
 
 /* The `CustomGamesCreator` class in TypeScript creates a custom game level with bubbles, walls, and
 interactive elements on a canvas. */
@@ -47,6 +47,44 @@ export class CustomGamesCreator {
     GameManager.bubbleArray = [];
 
     this.initialSetup();
+  }
+
+  /**
+   * Draw background image with comfortable scaling (smaller, not full coverage)
+   */
+  drawScaledBackground(image: HTMLImageElement) {
+    if (!image || !image.naturalWidth) return;
+    
+    // Make background smaller - use 80% of canvas dimensions
+    const targetWidth = this.canvas.width * 0.8;
+    const targetHeight = this.canvas.height * 0.8;
+    
+    const imageAspectRatio = image.naturalWidth / image.naturalHeight;
+    const targetAspectRatio = targetWidth / targetHeight;
+    
+    let drawWidth, drawHeight;
+    
+    if (imageAspectRatio > targetAspectRatio) {
+      // Image is wider - fit to width
+      drawWidth = targetWidth;
+      drawHeight = targetWidth / imageAspectRatio;
+    } else {
+      // Image is taller - fit to height
+      drawHeight = targetHeight;
+      drawWidth = targetHeight * imageAspectRatio;
+    }
+    
+    // Center the background
+    const offsetX = (this.canvas.width - drawWidth) / 2;
+    const offsetY = (this.canvas.height - drawHeight) / 2;
+    
+    this.ctx.drawImage(
+      image,
+      offsetX,
+      offsetY,
+      drawWidth,
+      drawHeight
+    );
   }
 
   public initialSetup(): void {
@@ -114,12 +152,28 @@ export class CustomGamesCreator {
     button.style.padding = "10px 20px";
     button.style.position = "absolute";
     button.style.borderRadius = "5px";
-    button.style.backgroundColor = "green";
+    button.style.border = "none";
+    button.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Gradient background
     button.style.bottom = `${GROUND_HEIGHT / 2}px`;
     button.style.left = `${CANVAS_DIMENSIONS.CANVAS_WIDTH / 2 - 85}px`;
-    button.style.color = "#fff";
+    button.style.color = "white"; // White font color
     button.style.fontSize = "20px";
     button.style.cursor = "pointer";
+    button.style.transition = "all 0.3s ease"; // Smooth transition for hover
+    
+    // Add hover effects
+    button.addEventListener("mouseenter", () => {
+      button.style.background = "linear-gradient(135deg, #faad14, #ad6800)"; // Reversed gradient on hover
+      button.style.transform = "translateY(-2px)"; // Slight lift effect
+      button.style.boxShadow = "0 6px 12px rgba(0, 0, 0, 0.4)";
+    });
+    
+    button.addEventListener("mouseleave", () => {
+      button.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Original gradient
+      button.style.transform = "translateY(0)";
+      button.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+    });
+    
     button.onclick = () => {
       this.addBubble(this.canvas.width / 2, this.canvas.height / 2);
     };
@@ -135,10 +189,25 @@ export class CustomGamesCreator {
     wallButton.style.left = `${CANVAS_DIMENSIONS.CANVAS_WIDTH / 2 + 300}px`;
     wallButton.style.padding = "10px 20px";
     wallButton.style.borderRadius = "5px";
-    wallButton.style.backgroundColor = "blue";
-    wallButton.style.color = "#fff";
+    wallButton.style.border = "none";
+    wallButton.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Gradient background
+    wallButton.style.color = "white"; // White font color
     wallButton.style.fontSize = "20px";
     wallButton.style.cursor = "pointer";
+    wallButton.style.transition = "all 0.3s ease"; // Smooth transition for hover
+    
+    // Add hover effects
+    wallButton.addEventListener("mouseenter", () => {
+      wallButton.style.background = "linear-gradient(135deg, #faad14, #ad6800)"; // Reversed gradient on hover
+      wallButton.style.transform = "translateY(-2px)"; // Slight lift effect
+      wallButton.style.boxShadow = "0 6px 12px rgba(0, 0, 0, 0.4)";
+    });
+    
+    wallButton.addEventListener("mouseleave", () => {
+      wallButton.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Original gradient
+      wallButton.style.transform = "translateY(0)";
+      wallButton.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+    });
 
     wallButton.onclick = () => {
       this.addWall(this.canvas.width / 2);
@@ -148,7 +217,8 @@ export class CustomGamesCreator {
   }
 
   private addBubble(x: number, y: number) {
-    const bubble = new Bubble(this.ctx, 0, this.selectedBubbleRadius, x, y);
+    // Use yellow gradient color scheme for custom levels
+    const bubble = new Bubble(this.ctx, 0, this.selectedBubbleRadius, x, y, "#ffe58f", "#faad14", "#e89611");
     GameManager.bubbleArray?.push(bubble);
     this.draw();
   }
@@ -244,12 +314,28 @@ based on user interaction. */
     button.style.padding = "10px 20px";
     button.style.position = "absolute";
     button.style.borderRadius = "50px";
-    button.style.backgroundColor = "black";
+    button.style.border = "none";
+    button.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Gradient background
     button.style.bottom = `${GROUND_HEIGHT / 2}px`;
     button.style.left = `${CANVAS_DIMENSIONS.CANVAS_WIDTH / 2 + 500}px`;
-    button.style.color = "#fff";
+    button.style.color = "white"; // White font color
     button.style.fontSize = "20px";
     button.style.cursor = "pointer";
+    button.style.transition = "all 0.3s ease"; // Smooth transition for hover
+    button.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+    
+    // Add hover effects
+    button.addEventListener("mouseenter", () => {
+      button.style.background = "linear-gradient(135deg, #faad14, #ad6800)"; // Reversed gradient on hover
+      button.style.transform = "translateY(-2px)"; // Slight lift effect
+      button.style.boxShadow = "0 6px 12px rgba(0, 0, 0, 0.4)";
+    });
+    
+    button.addEventListener("mouseleave", () => {
+      button.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Original gradient
+      button.style.transform = "translateY(0)";
+      button.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+    });
     button.onclick = () => {
       const customLevelConfig = {
         imageSrc: LEVEL_ONE.imageSrc,

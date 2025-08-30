@@ -1,7 +1,7 @@
 import { CustomGamesCreator } from "./CustomGameCreator";
 import { LevelSelector } from "./LevelSelector";
 import { CANVAS_DIMENSIONS } from "./constants";
-import backgroundImgSrc from "/wall.jpg";
+import backgroundImgSrc from "/duvar.png";
 import foregroundImgSrc from "/start-screen.png";
 
 
@@ -75,12 +75,27 @@ export class StartScreen {
     button.style.top = `${y}px`;
     button.style.padding = "20px";
     button.style.fontSize = "24px";
-    button.style.border = "2px solid #8B4513"; // Wooden look
-    button.style.backgroundColor = "red";
-    button.style.color = "white";
+    button.style.border = "none";
+    button.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Gradient background
+    button.style.color = "white"; // White font color
     button.style.borderRadius = "10px";
     button.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
     button.style.cursor = "pointer";
+    button.style.transition = "all 0.3s ease"; // Smooth transition for hover
+    
+    // Add hover effects
+    button.addEventListener("mouseenter", () => {
+      button.style.background = "linear-gradient(135deg, #faad14, #ad6800)"; // Reversed gradient on hover
+      button.style.transform = "translateY(-2px)"; // Slight lift effect
+      button.style.boxShadow = "0 6px 12px rgba(0, 0, 0, 0.4)";
+    });
+    
+    button.addEventListener("mouseleave", () => {
+      button.style.background = "linear-gradient(135deg, #ad6800, #faad14)"; // Original gradient
+      button.style.transform = "translateY(0)";
+      button.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+    });
+    
     document.body.appendChild(button);
     return button;
   }

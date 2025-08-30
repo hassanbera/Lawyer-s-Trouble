@@ -1,8 +1,8 @@
-import bgImageLevelOne from "/background.png";
-import bgImageLevelTwo from "/bgImage2.jpeg";
-import bgImageLevelThree from "/bgImage3.jpeg";
-import bgImageLevelFour from "/bgImage4.jpeg";
-import bgImageLevelFive from "/bgImage5.jpeg";
+import bgImageLevelOne from "/Doktor.png";
+import bgImageLevelTwo from "/Polis.png";
+import bgImageLevelThree from "/Hakim.png";
+import bgImageLevelFour from "/Mafya_Babası.png";
+import bgImageLevelFive from "/Mafya_Oglu.png";
 import { WALL_WIDTH } from "../constants";
 
 export const LEVEL_ONE={

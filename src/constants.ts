@@ -1,11 +1,11 @@
 
 export const CANVAS_DIMENSIONS = {
-  CANVAS_HEIGHT: window.innerHeight - 10,
-  CANVAS_WIDTH: window.innerWidth - 300,
+  CANVAS_HEIGHT: window.innerHeight,
+  CANVAS_WIDTH: window.innerWidth,
 };
 export const PLAYER_DIMENSIONS = {
-  PLAYER_WIDTH: 31,
-  PLAYER_HEIGHT: 55,
+  PLAYER_WIDTH: 55,
+  PLAYER_HEIGHT: 90,
 };
 
 export const BUBBLE_DY = 0.5;

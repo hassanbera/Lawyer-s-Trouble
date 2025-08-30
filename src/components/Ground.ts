@@ -1,7 +1,7 @@
 import { GROUND_X, GROUND_HEIGHT } from "../constants";
 import { CANVAS_DIMENSIONS } from "../constants";
 import { WALL_WIDTH } from "../constants";
-import groundImage from "/wall.jpg";
+import groundImage from "/duvar.png";
 
 /* The GroundWalls class in TypeScript represents the ground walls in a canvas game, including drawing
 the walls and displaying player information. */

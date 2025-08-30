@@ -142,8 +142,11 @@ export class GameManager {
         if (keyState[player.controls!.shoot]) {
           const arrowSound = new Audio(arrowAudioSrc);
           arrowSound.play();
-          this.arrow = new Arrow(this.ctx, player.posX + player.width/2)
-          this.arrow!.isHittable = true;
+          player.shootArrow();
+          if (player.arrow) {
+            this.arrow = player.arrow;
+            this.arrow.isHittable = true;
+          }
           player.movement = Movement.STATIONARY;
         }
       });
@@ -179,6 +182,38 @@ export class GameManager {
     this.score = new Score(this.ctx);
     this.life = new Lives(this.ctx);
 
+  }
+
+  /**
+   * Draw background image with proper scaling to cover canvas while maintaining aspect ratio
+   */
+  drawScaledBackground(image: CanvasImageSource) {
+    if (!image) return;
+    
+    const canvasAspectRatio = this.canvas.width / this.canvas.height;
+    const imageAspectRatio = (image as HTMLImageElement).naturalWidth / (image as HTMLImageElement).naturalHeight;
+    
+    let drawWidth, drawHeight, offsetX = 0, offsetY = 0;
+    
+    if (imageAspectRatio > canvasAspectRatio) {
+      // Image is wider than canvas - fit to height and crop sides
+      drawHeight = this.canvas.height;
+      drawWidth = drawHeight * imageAspectRatio;
+      offsetX = (this.canvas.width - drawWidth) / 2;
+    } else {
+      // Image is taller than canvas - fit to width and crop top/bottom
+      drawWidth = this.canvas.width;
+      drawHeight = drawWidth / imageAspectRatio;
+      offsetY = (this.canvas.height - drawHeight) / 2;
+    }
+    
+    this.ctx.drawImage(
+      image,
+      offsetX,
+      offsetY,
+      drawWidth,
+      drawHeight
+    );
   }
 
   draw() {
