@@ -9,10 +9,18 @@ export class Lives {
   }
 
   draw(lives: number, playerIndex: number) {
+    // Set white color with shadow for better visibility
+    this.ctx.fillStyle = "white";
+    this.ctx.font = "20px Arial";
+    
+    // Add text shadow for better visibility
+    this.ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+    this.ctx.shadowOffsetX = 1;
+    this.ctx.shadowOffsetY = 1;
+    this.ctx.shadowBlur = 2;
+    
     //draw for Player 2
     if (playerIndex == 1) {
-      this.ctx.fillStyle = "red";
-      this.ctx.font = "20px";
       this.ctx.fillText(
         `Lives: ${lives} `,
         CANVAS_DIMENSIONS.CANVAS_WIDTH - WALL_WIDTH - 100,
@@ -22,13 +30,17 @@ export class Lives {
 
     //draw for Player 1
     if (playerIndex == 0) {
-      this.ctx.fillStyle = "red";
-      this.ctx.font = "20px";
       this.ctx.fillText(
         `Lives: ${lives} `,
         WALL_WIDTH,
         CANVAS_DIMENSIONS.CANVAS_HEIGHT - 50
       );
     }
+    
+    // Reset shadow settings
+    this.ctx.shadowColor = "transparent";
+    this.ctx.shadowOffsetX = 0;
+    this.ctx.shadowOffsetY = 0;
+    this.ctx.shadowBlur = 0;
   }
 }

@@ -218,7 +218,7 @@ export class CustomGamesCreator {
 
   private addBubble(x: number, y: number) {
     // Use yellow gradient color scheme for custom levels
-    const bubble = new Bubble(this.ctx, 0, this.selectedBubbleRadius, x, y, "#ffe58f", "#faad14", "#e89611");
+    const bubble = new Bubble(this.ctx, 0, this.selectedBubbleRadius, x, y, "#ffe58f", "#faad14");
     GameManager.bubbleArray?.push(bubble);
     this.draw();
   }

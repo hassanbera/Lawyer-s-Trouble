@@ -239,36 +239,6 @@ export class Player {
       this.ctx.fillRect(this.posX, this.posY, this.playerWidth, this.playerHeight);
       console.warn("Failed to draw player image:", error);
     }
-    
-    // DEBUG: Draw collision boundary (actual collision box)
-    this.ctx.strokeStyle = '#FF0000'; // Red border for collision
-    this.ctx.lineWidth = 2;
-    this.ctx.strokeRect(
-      this.posX + this.collisionOffsetX, 
-      this.posY + this.collisionOffsetY, 
-      this.collisionWidth, 
-      this.collisionHeight
-    );
-    
-    // DEBUG: Draw sprite boundary (visual reference)
-    this.ctx.strokeStyle = '#00FFFF'; // Cyan border for sprite area
-    this.ctx.lineWidth = 1;
-    this.ctx.strokeRect(this.posX, this.posY, this.playerWidth, this.playerHeight);
-    
-    // DEBUG: Draw position info
-    this.ctx.fillStyle = '#FFFFFF';
-    this.ctx.font = '12px Arial';
-    this.ctx.fillText(
-      `Pos:(${Math.round(this.posX)}, ${Math.round(this.posY)}) Col:(${Math.round(this.x)}, ${Math.round(this.y)})`, 
-      this.posX, 
-      this.posY - 5
-    );
-    
-    // DEBUG: Draw collision center point
-    const centerX = this.x + this.width / 2;
-    const centerY = this.y + this.height / 2;
-    this.ctx.fillStyle = '#00FF00'; // Green center point
-    this.ctx.fillRect(centerX - 2, centerY - 2, 4, 4);
   }
 
   update() {

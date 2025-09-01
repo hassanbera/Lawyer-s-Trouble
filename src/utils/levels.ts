@@ -1,5 +1,5 @@
-import bgImageLevelOne from "/Doktor.png";
-import bgImageLevelTwo from "/Polis.png";
+import bgImageLevelOne from "/Doktor_new.png";
+import bgImageLevelTwo from "/Polis_new.png";
 import bgImageLevelThree from "/Hakim.png";
 import bgImageLevelFour from "/Mafya_Babası.png";
 import bgImageLevelFive from "/Mafya_Oglu.png";

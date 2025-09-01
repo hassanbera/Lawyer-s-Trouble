@@ -16,7 +16,7 @@ import playerCollideAudioSrc from "/punch-audio.mp3";
 import arrowAudioSrc from "/Harpoon-audio.mp3";
 import splitAudioSrc from "/pop-audio.mp3";
 import wallSlideAudioSrc from "/Sliding-audio.mp3";
-import gameOverImgSrc from "/game-over.png";
+import gameOverImgSrc from "/Game_Over.png";
 
 /* The `GameManager` class in TypeScript manages the game state, player interactions, level loading,
 timer, collisions, power-ups, and rendering for a game. */
@@ -373,10 +373,21 @@ export class GameManager {
 
   endGameStateRender() {
     this.gameState = GameState.END;
+    
+    // Make the game over image smaller - 60% of original size
+    const imageWidth = 300;  // Smaller width
+    const imageHeight = 200; // Smaller height
+    
+    // Center the image on screen
+    const x = (CANVAS_DIMENSIONS.CANVAS_WIDTH - imageWidth) / 2;
+    const y = (CANVAS_DIMENSIONS.CANVAS_HEIGHT - imageHeight) / 2;
+    
     this.ctx.drawImage(
       this.gameOverImg,
-      CANVAS_DIMENSIONS.CANVAS_WIDTH / 2 - 100,
-      CANVAS_DIMENSIONS.CANVAS_HEIGHT / 2 - 200
+      x,
+      y,
+      imageWidth,
+      imageHeight
     );
     setTimeout(() => {
       location.reload();

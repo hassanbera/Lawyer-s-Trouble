@@ -33,7 +33,6 @@ export class Bubble {
   // Color properties for customizable bubble appearance
   highlightColor: string;
   mainColor: string;
-  shadowColor: string;
   constructor(
     ctx: CanvasRenderingContext2D,
     numberOfBubbles: number,
@@ -41,8 +40,7 @@ export class Bubble {
     bubbleCenterX: number,
     bubbleCenterY: number,
     highlightColor: string = "white",
-    mainColor: string = "blue",
-    shadowColor: string = "darkblue"
+    mainColor: string = "blue"
   ) {
     this.ctx = ctx;
     this.centerX = bubbleCenterX;
@@ -56,13 +54,11 @@ export class Bubble {
     // Set bubble colors with defaults (blue instead of red)
     this.highlightColor = highlightColor;
     this.mainColor = mainColor;
-    this.shadowColor = shadowColor;
   }
 
   getBallGradient(
     highlightColor: string,
-    mainColor: string,
-    shadowColor: string
+    mainColor: string
   ) {
     const gradient = this.ctx.createRadialGradient(
       this.centerX - this.radius / 3, // Inner circle x
@@ -118,7 +114,7 @@ export class Bubble {
     this.drawShadow(centerX, centerY);
     
     // Then draw the main bubble with clean gradient
-    const gradient = this.getBallGradient(this.highlightColor, this.mainColor, this.shadowColor);
+    const gradient = this.getBallGradient(this.highlightColor, this.mainColor);
 
     this.ctx.beginPath();
     this.ctx.arc(centerX, centerY, this.radius, 0, 2 * Math.PI, false);
@@ -178,8 +174,7 @@ export class Bubble {
       this.centerX,
       this.centerY,
       this.highlightColor,
-      this.mainColor,
-      this.shadowColor
+      this.mainColor
     );
     bubble1.centerX = this.centerX - this.radius;
     bubble1.centerY = this.centerY;
@@ -194,8 +189,7 @@ export class Bubble {
       BUBBLE_CENTER_X,
       BUBBLE_CENTER_Y,
       this.highlightColor,
-      this.mainColor,
-      this.shadowColor
+      this.mainColor
     );
     bubble2.centerX = this.centerX + this.radius;
     bubble2.centerY = this.centerY;

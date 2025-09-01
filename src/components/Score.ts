@@ -11,8 +11,20 @@ export class Score {
   }
 
   draw(score: number = 0, index: number) {
-    this.ctx.fillStyle = "red";
+    // Create white gradient for score text
+    const gradient = this.ctx.createLinearGradient(0, CANVAS_DIMENSIONS.CANVAS_HEIGHT - 30, 0, CANVAS_DIMENSIONS.CANVAS_HEIGHT - 10);
+    gradient.addColorStop(0, "#ffffff"); // Pure white at top
+    gradient.addColorStop(1, "#f0f0f0"); // Slightly off-white at bottom
+    
+    this.ctx.fillStyle = gradient;
     this.ctx.font = "20px Arial";
+    
+    // Add text shadow for better visibility
+    this.ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+    this.ctx.shadowOffsetX = 1;
+    this.ctx.shadowOffsetY = 1;
+    this.ctx.shadowBlur = 2;
+    
     if (index == 0) {
       this.ctx.fillText(
         `Score: ${score}`,
@@ -27,5 +39,11 @@ export class Score {
         CANVAS_DIMENSIONS.CANVAS_HEIGHT - 10
       );
     }
+    
+    // Reset shadow settings
+    this.ctx.shadowColor = "transparent";
+    this.ctx.shadowOffsetX = 0;
+    this.ctx.shadowOffsetY = 0;
+    this.ctx.shadowBlur = 0;
   }
 }

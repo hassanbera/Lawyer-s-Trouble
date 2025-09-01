@@ -2,7 +2,7 @@ import { CustomGamesCreator } from "./CustomGameCreator";
 import { LevelSelector } from "./LevelSelector";
 import { CANVAS_DIMENSIONS } from "./constants";
 import backgroundImgSrc from "/duvar.png";
-import foregroundImgSrc from "/start-screen.png";
+import foregroundImgSrc from "/Starting_Screen_new.png";
 
 
 /* The `StartScreen` class in TypeScript creates a start screen UI with buttons for one player, two
@@ -59,13 +59,20 @@ export class StartScreen {
     this.createGameButton = this.createButton("Create Game", 400, 500);
   }
   drawTitle() {
-    this.ctx.font = '80px "Comic Sans MS", sans-serif';
-    this.ctx.fillStyle = "white";
-    this.ctx.strokeStyle = "red";
+    this.ctx.font = 'italic 80px "Comic Sans MS", sans-serif';
+    
+    // Create gradient from white to #faad14
+    const gradient = this.ctx.createLinearGradient(
+      this.canvas.width / 2 - 200, 130,
+      this.canvas.width / 2 + 200, 170
+    );
+    gradient.addColorStop(0, "white");
+    gradient.addColorStop(1, "#faad14");
+    
+    this.ctx.fillStyle = gradient;
     this.ctx.lineWidth = 3;
     this.ctx.textAlign = "center";
-    this.ctx.fillText("Bubble Trouble", this.canvas.width / 2, 150);
-    this.ctx.strokeText("Bubble Trouble", this.canvas.width / 2, 150);
+    this.ctx.fillText("Lawyer's Trouble", this.canvas.width / 2, 150);
   }
   createButton(text: string, x: number, y: number): HTMLButtonElement {
     const button = document.createElement("button");
